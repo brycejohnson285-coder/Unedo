@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobremesa · español de todos los días</title>
+<style>
+:root{--bg:#fff;--fg:#1a1614;--mut:#7d756b;--card:#fff;--tab:rgba(255,255,255,.88);--acc:#e44126;--navy:#1a1a4e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 "Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif}
+body.dk{background:#13113a;color:#fff;--card:#fff}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 130px}
+button,a{font:inherit}button{cursor:pointer}
+.day{font-size:58px;font-weight:800;text-align:center;margin:10px 0 4px;letter-spacing:-1px}
+.lead{text-align:center;font-size:20px;margin:0 0 22px}
+.pt{font-size:40px;font-weight:800;margin:6px 0 14px}
+.sc{display:block;position:relative;border-radius:36px;overflow:hidden;text-decoration:none;color:#fff;background:var(--c);margin-bottom:20px}
+.hero{height:210px;background:var(--h);display:flex;align-items:center;justify-content:center;font-size:96px}
+.sb{padding:24px 22px 30px;text-align:center}
+.cat{font-size:13px;letter-spacing:.08em;opacity:.85;text-transform:uppercase}
+.st{font-size:28px;font-weight:600;line-height:1.2;margin-top:10px}
+.chk{position:absolute;top:16px;left:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.88);color:#c2410c;display:flex;align-items:center;justify-content:center;font-weight:800}
+.bm{position:absolute;top:12px;right:14px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+.lock{position:absolute;inset:0;background:rgba(20,14,10,.66);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px;font-weight:700}
+.pn{border-radius:32px;padding:32px 20px;text-align:center;color:#fff;background:var(--navy);margin-bottom:20px}
+.big{font-size:46px;font-weight:800;line-height:1.1;margin:8px 0}
+.pd{font-size:18px;opacity:.9;margin:6px 0 20px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:15px 36px;font-size:21px;font-weight:700;text-decoration:none}
+.btn.gh{background:rgba(255,255,255,.18)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg>div,.col{display:flex;flex-direction:column;gap:10px}
+.mb{width:100%;background:rgba(255,255,255,.1);color:#fff;border:2px solid transparent;border-radius:16px;padding:14px 8px;font-size:17px;font-weight:600}
+.mb.s{border-color:#fff}.mb.d{opacity:.3;pointer-events:none}.mb.x{border-color:#ff8a80}.mb.ok{border-color:#6cc08a}
+.nx{text-align:center;margin-top:26px;color:var(--mut)}
+.cd{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.cd b{background:#fff;color:#111;border-radius:10px;width:44px;height:62px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.cd i{align-self:center;font-style:normal;font-size:28px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.tabs nav{pointer-events:auto;display:flex;background:var(--tab);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:6px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+a.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 18px;border-radius:999px;font-size:12px;font-weight:700;color:var(--fg);text-decoration:none}
+body.dk a.tab{color:#1a1614}
+a.tab.on{background:rgba(0,0,0,.08);color:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+.chip{flex:none;border:1px solid var(--mut);background:none;color:var(--fg);border-radius:999px;padding:8px 16px;font-weight:600}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.seg{display:flex;background:rgba(128,128,128,.14);border-radius:999px;padding:5px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:none;padding:12px;border-radius:999px;font-size:20px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--fg)}
+.fcb{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:34px;padding:22px 26px;text-decoration:none;margin-bottom:18px}
+.fcb b{font:600 26px Georgia,serif}.fcb span{font-size:46px}
+.wl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:8px 0;font:600 32px/1.2 Georgia,"Times New Roman",serif}
+.wl span{cursor:pointer}.wl small{font:16px system-ui;color:var(--mut)}
+.x{margin-left:auto;background:none;border:0;color:var(--mut);font-size:22px}
+.hint{color:var(--mut);font-size:15px}.hint.c{text-align:center}
+.bar{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin-bottom:18px}
+.bar .x{margin:0;color:inherit;font-size:28px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.wk{display:flex;gap:9px}.wk div{text-align:center}.wk small{display:block;color:#aaa;font-size:13px}
+.wk span{display:flex;width:34px;height:34px;border-radius:50%;border:2px dashed #55558a;align-items:center;justify-content:center;font-weight:800}
+.wk span.on{background:var(--acc);border:2px solid var(--acc)}
+.stk{background:#2a2a78;border-radius:999px;padding:10px 18px;font-weight:700}
+.rl{font-size:34px;font-weight:600;text-align:center;margin:0 0 26px}
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.pc{flex:0 0 74%;scroll-snap-align:center;text-align:center}
+.pc h3{font-size:22px;margin:16px 0}
+.art{height:240px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:92px;transform:rotate(-3deg)}
+.art.y{background:#ffd740}
+.fc{background:#fff;color:#111;border-radius:30px;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 44px Georgia,serif;margin:10px 0 20px;cursor:pointer}
+.fc small{font:600 26px system-ui}
+.two{display:flex;gap:12px;justify-content:center}
+.rh{position:relative;border-radius:32px;color:#fff;text-align:center;padding:60px 20px 28px;margin-bottom:24px}
+.rh h1{font-size:30px;line-height:1.2;margin:8px 0 0}
+.rh .x{position:absolute;top:10px;left:12px;color:#fff;margin:0;font-size:30px}
+.rd p{font:21px/1.75 Georgia,"Times New Roman",serif;margin:0 0 18px}
+.w{background:#fde0c8;color:#2b1a0e;border:0;border-bottom:2px solid var(--acc);border-radius:3px;padding:0 2px;font:inherit}
+.gloss{position:sticky;bottom:96px;margin:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--fg);color:var(--bg);border-radius:14px;padding:12px 16px}
+.save{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700}
+.save:disabled{opacity:.6}
+.w.sv{background:#d6f0de;border-bottom-color:#2f7d4f}.ad{font-weight:700;font-size:14px;color:#8fe0a8}
+.rd h2{font:800 28px/1.15 "Avenir Next",system-ui,sans-serif;margin:30px 0 12px}
+.rd p.by{font:15px system-ui;color:var(--mut);text-align:center;margin:-8px 0 22px}
+.rd p.src{font:14px system-ui;color:var(--mut)}.rd p.src a{color:var(--acc)}
+.ph{background:#fff7e6;border:2px solid #f2b84b;border-radius:18px;padding:16px 18px;margin:26px 0;cursor:pointer;color:#2b1a0e}
+.ph b{display:block;font:700 22px Georgia,serif}.ph span{display:block}.ph i{display:block;color:#7a5a2a;margin-top:4px}
+.ph em{display:block;font-style:normal;font-weight:700;color:#2f7d4f;margin-top:6px}
+.gb{text-align:center;margin:0 0 18px}.gb p{color:var(--mut);margin:0 0 8px;font-size:15px}
+.nw{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#fff;color:#c2410c;border-radius:999px;padding:4px 12px;font:800 12px system-ui;letter-spacing:.06em}
+.pgb{height:8px;border-radius:4px;background:#e7e5df;margin:0 0 14px;overflow:hidden}.pgb i{display:block;height:100%;background:#d9e638;transition:width .3s}
+.pn.gm{padding:22px 14px}.big.sm{font-size:30px}
+.bbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.bub{border:3px solid transparent;border-radius:50%;background:#0570c9;color:#fff;font-size:14px;line-height:1.1;padding:2px}
+.bub.s{border-color:#eef95a;background:#0a4f93}.bub.x{border-color:#ff8a80;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sg{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 14px;margin:0 0 10px;text-align:left}.sg b{display:block}.sg span{font-size:15px;opacity:.9}.sg.odd{background:rgba(238,249,90,.2)}
+.hw{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0}
+.wd{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.wd i{width:24px;height:36px;border-radius:7px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font:700 18px system-ui;font-style:normal;text-transform:uppercase}
+.kb{display:flex;flex-direction:column;gap:6px;align-items:center}.kb>div{display:flex;gap:4px}
+.key{width:28px;height:42px;border-radius:7px;border:0;background:#f0efe8;color:#111;font-weight:600;padding:0}
+.key.ok{background:#6cc08a}.key.no{background:#555;color:#999}
+.say{background:rgba(128,128,128,.28);border:0;color:inherit;border-radius:999px;padding:4px 12px;font-size:18px}
+.btn small{font-size:13px;font-weight:600;opacity:.85}.two .btn{padding:12px 20px;font-size:18px;line-height:1.2}
+.wl small.bx{font-size:12px;letter-spacing:2px;color:var(--acc)}
+.art.r{background:#b9f0c8}
+.rc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.rc div{background:#2a2a78;border-radius:18px;padding:14px 6px;text-align:center;font-size:13px}.rc b{display:block;font-size:30px;color:#eef95a}
+.rh3{font-size:18px;margin:22px 0 10px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:100px}.bars div{flex:1;text-align:center}.bars i{display:block;background:#eef95a;border-radius:6px}.bars small{color:#aaa}
+.rw{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2f2f6a}.rw b{font:600 20px Georgia,serif}.rw span{color:#bbb;text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap"><main id="app"></main></div>
+<div class="tabs"><nav>
+<a class="tab" href="#today" data-t="today"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M7 4.5h10"/></svg>Today</a>
+<a class="tab" href="#explore" data-t="explore"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
+<a class="tab" href="#library" data-t="library"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg>Library</a>
+<a class="tab" href="#practice" data-t="practice"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-5M12 20V9M19 20V4"/></svg>Practice</a>
+</nav></div>
+<script>
+var S=[
+{id:"sobremesa",hs:[[0,""],[1,"Café, charla y dominó"],[3,"Una palabra sin traducción"]],ph:{f:"acabar de + infinitivo",m:"to have just done something",ex:"Acabo de comer."},cat:"Cultura",t:"La sobremesa: la hora en que nadie se levanta",c:"#3d1d0a",e:"☕",h:"#d9a066",
+ p:["En España, la comida no termina cuando se acaba el plato. Termina cuando nadie tiene ganas de levantarse. A ese rato de conversación, con la mesa todavía servida, lo llaman sobremesa, y es casi tan importante como la comida misma.","La sobremesa tiene sus propios ingredientes: un café, una copa de licor, un poco de fruta y mucha charla. A veces alguien saca las cartas o una partida de dominó, y la tarde se alarga sin que nadie se dé cuenta. Si alguien dice «acabo de comer, pero tomo otro café», nadie se sorprende.","Para muchos españoles, tener prisa durante la comida es de mala educación. Los horarios de trabajo han cambiado y hoy no siempre hay tiempo, pero los fines de semana la costumbre sigue viva, sobre todo cuando hay familia en casa.","No existe una palabra exacta en inglés para describirla. Quizás por eso las mejores historias de muchas familias hispanas nacen ahí, entre migas de pan y tazas vacías: los abuelos cuentan cómo se conocieron, los primos se ríen de viejas anécdotas y los niños aprenden, sin darse cuenta, quiénes son."],
+ w:{sobremesa:"table talk after a meal",rato:"a little while",charla:"chat",prisa:"hurry",ganas:"desire, feeling like it",partida:"a game, a round",migas:"crumbs",costumbre:"custom, habit","anécdotas":"anecdotes",abuelos:"grandparents","acabo de comer":"I just ate"}},
+{id:"laliga",cat:"Deportes",t:"Goles, derbis y puntos: así fue el fin de semana en LaLiga",au:"Resumen original · resultados del 20 al 23 de noviembre de 2026",c:"#0f3d2e",e:"⚽",h:"#6fd09b",
+ ph:{f:"acabar de + infinitivo",m:"to have just done something",ex:"El Madrid acaba de ganar."},
+ src:{n:"Resultados oficiales de LaLiga",u:""},
+ secs:[
+ {h:"",p:["El Barcelona ganó 3-2 al Villarreal el domingo en un partido con cinco goles y mucha emoción. El día anterior, el Real Madrid había vencido 2-1 al Celta, y el Atlético de Madrid goleó 3-0 al Getafe fuera de casa."]},
+ {h:"Un derbi sin ganador",p:["En Sevilla, el derbi entre el Sevilla y el Betis terminó 1-1. Los dos equipos jugaban por el orgullo de la ciudad y los aficionados esperaban una victoria, pero al final tuvieron que repartirse los puntos."]},
+ {h:"¿Qué viene ahora?",p:["El próximo sábado, 28 de noviembre, el Real Madrid recibirá al Alavés. Un día después, el Barcelona visitará al Deportivo de La Coruña. El Madrid acaba de ganar y llega con confianza, pero los entrenadores saben que ningún partido es fácil. Puede que esta jornada cambie la clasificación."]}],
+ w:{goles:"goals",partido:"match",derbi:"local derby",orgullo:"pride",aficionados:"fans",victoria:"victory","tuvieron que":"they had to",repartirse:"to share out","recibirá":"will host","visitará":"will visit","acaba de ganar":"has just won","confianza":"confidence",entrenadores:"coaches","clasificación":"league table","puede que":"it may be that","goleó":"thrashed",vencido:"beaten"}},
+{id:"quintonil",cat:"Comida",t:"Quintonil, el mejor restaurante de América Latina",au:"Resumen original · fuente: Mexico News Daily",c:"#6b1d12",e:"🍽️",h:"#f0a35e",
+ ph:{f:"ir a + infinitivo",m:"to be going to do something",ex:"Voy a probar la birria."},
+ src:{n:"Mexico News Daily",u:"https://mexiconewsdaily.com/culture/quintonil-best-restaurant-latin-america/"},
+ secs:[
+ {h:"",p:["Durante unos días de noviembre, Lima fue la capital de la cocina mundial. Unos 1.200 chefs, periodistas y líderes de la gastronomía llegaron a la ciudad peruana para The World’s 50 Best Restaurants 2026, la primera edición de este premio que se celebraba en América Latina."]},
+ {h:"Un triunfo mexicano",p:["La gran protagonista de la noche fue Quintonil, un restaurante de cocina mexicana contemporánea de Ciudad de México. Recibió dos reconocimientos: es el mejor restaurante de América Latina y el cuarto del mundo."]},
+ {h:"Ahora, Guadalajara",p:["La fiesta de la gastronomía continúa. El 1 de diciembre se va a conocer la lista de Latin America’s 50 Best Restaurants, y esta vez la ceremonia será en Guadalajara, la ciudad de la torta ahogada, el tequila y la birria. Nunca antes había sido sede del evento. El año pasado, el primer puesto fue para El Chato, en Bogotá. ¿Quién ganará esta vez? Ojalá haya muchas sorpresas."]}],
+ w:{capital:"capital",cocina:"cooking, cuisine",periodistas:"journalists","gastronomía":"gastronomy",protagonista:"main figure","contemporánea":"contemporary",reconocimientos:"awards, recognitions",lista:"list",ceremonia:"ceremony",sede:"host venue","primer puesto":"first place","se va a conocer":"will be announced","ojalá":"hopefully",sorpresas:"surprises","había sido":"had been",celebraba:"was held","ganará":"will win",llegaron:"they arrived"}},
+{id:"bolanegra",cat:"Cine",t:"La bola negra: la película española que conquistó a los festivales",au:"Resumen original · fuente: Netflix Tudum",c:"#1f2a44",e:"🎬",h:"#8fb0f5",
+ ph:{f:"volver a + infinitivo",m:"to do something again",ex:"Quiero volver a verla."},
+ src:{n:"Netflix Tudum",u:"https://www.netflix.com/tudum/articles/la-bola-negra-release-date-cast-photos"},
+ secs:[
+ {h:"",p:["Algunas películas llegan a los cines sin hacer ruido y terminan enamorando al público. Eso es lo que le pasó a La bola negra, dirigida por los españoles Javier Calvo y Javier Ambrossi."]},
+ {h:"El cariño del público",p:["En el Festival de San Sebastián, los espectadores le dieron la nota más alta que ha recibido una película española en la historia del festival: un 9,4 sobre 10. Poco después, la película también ganó el Premio del Público en Toronto, y la prensa del sector la describe como aspirante al Óscar."]},
+ {h:"Del cine a Netflix",p:["Netflix decidió darle el recorrido más largo en salas de toda su historia. Estaba previsto que se estrenara en cines de Estados Unidos en octubre y que llegara a la plataforma en diciembre. Si todavía no la has visto, tendrás que esperar unas semanas. Quien la vea, tal vez quiera volver a verla."]}],
+ w:{dirigida:"directed",enamorando:"winning over",ruido:"noise",nota:"score, grade",espectadores:"viewers","poco después":"shortly after",premio:"award",aspirante:"contender","prensa del sector":"industry press",recorrido:"run, route",salas:"theaters","estaba previsto":"was planned",plataforma:"platform","tendrás que":"you will have to","todavía":"yet, still","tal vez":"maybe","volver a verla":"to watch it again"}},
+{id:"china-lat",cat:"Política y economía",t:"China y América Latina: más comercio, más puertos",au:"Resumen original · fuente: Latin Times",c:"#4a1c3a",e:"🚢",h:"#e39ad0",
+ ph:{f:"llevar + gerundio",m:"to have been doing something (for a period)",ex:"Llevo un año estudiando español."},
+ src:{n:"Latin Times",u:"https://www.latintimes.com/china-latin-america-trade-ports-minerals-expansion-601682"},
+ secs:[
+ {h:"",p:["El comercio entre China y América Latina y el Caribe superó los 518.000 millones de dólares en 2024. Además, 22 países de la región se han unido a la Iniciativa de la Franja y la Ruta, el gran proyecto de infraestructuras de China."]},
+ {h:"Un puerto en el Pacífico",p:["El símbolo de esta relación es el puerto de Chancay, a unos 80 kilómetros al norte de Lima. Costó 3.600 millones de dólares y lo inauguró Xi Jinping por videoconferencia en noviembre de 2024. Lleva dos años funcionando. Este mes, el Senado de Perú autorizó a la presidenta Keiko Fujimori a viajar a China y Japón del 15 al 21 de noviembre para la cumbre de APEC."]},
+ {h:"Dos lecturas",p:["Algunos gobiernos y economistas ven una oportunidad para vender más productos y atraer inversión. Otros advierten del riesgo de que la región dependa demasiado de un solo socio comercial. Puede que el comercio siga creciendo, pero el debate sobre cómo equilibrar las relaciones con China y con Estados Unidos sigue abierto."]}],
+ w:{comercio:"trade","superó":"exceeded","región":"region","se han unido":"have joined",puerto:"port","inauguró":"opened (inaugurated)",videoconferencia:"video call","lleva dos años funcionando":"has been operating for two years",senado:"Senate","autorizó":"authorized",cumbre:"summit",oportunidad:"opportunity","inversión":"investment",dependa:"depends (subjunctive)",socio:"partner","puede que":"it may be that",equilibrar:"to balance","sigue abierto":"remains open",debate:"debate"}},
+{id:"mate",hs:[[0,""],[1,"Reglas que nadie escribió"],[2,"Un gesto de hospitalidad"]],ph:{f:"seguir + gerundio",m:"to keep doing / still be doing",ex:"Sigo estudiando español."},cat:"Comida y bebida",t:"El mate: una bebida que se comparte",c:"#14432f",e:"🧉",h:"#7fc29b",
+ p:["En Argentina, Uruguay y Paraguay, el mate no se toma solo. Una persona prepara el agua caliente, llena el vaso con yerba y lo pasa en ronda. Cada uno toma, devuelve el mate y el cebador lo llena otra vez.","Hay reglas que nadie escribió, pero que todos conocen. Si dices «gracias», significa que ya no quieres más, así que conviene esperar hasta terminar. Tampoco se debe mover la bombilla, el pequeño tubo metálico por el que se bebe.","Compartir el mate es una forma de decir: aquí hay lugar para ti. Por eso es normal verlo en la plaza, en la oficina, en la playa o en el asiento de un coche durante un viaje largo. Una persona que llega a una reunión con el termo bajo el brazo ya forma parte del grupo. Hoy, millones de personas siguen tomando mate varias veces al día.","Algunos turistas se sorprenden cuando un desconocido les ofrece su mate en el parque. No es una broma ni una prueba: es hospitalidad. Rechazarlo con educación está permitido, pero aceptarlo suele abrir una conversación que dura toda la tarde. Una turista contó que, nada más llegar a Buenos Aires, un taxista le ofreció su mate: acababa de conocerlo y ya se sentía como en casa."],
+ w:{ronda:"round (of people)",vaso:"cup, glass",cebador:"the person who serves the mate",bombilla:"metal straw",compartir:"to share",lugar:"place, room",plaza:"town square",termo:"thermos",desconocido:"stranger",hospitalidad:"hospitality","siguen tomando":"they keep drinking","acababa de conocerlo":"she had just met him"}},
+{id:"ahorita",hs:[[0,""],[1,"La escala del tiempo mexicano"],[3,"El poder del diminutivo"]],ph:{f:"llevar + gerundio",m:"to have been doing something (for a period)",ex:"Llevo un año estudiando español."},cat:"Lengua",t:"«Ahorita»: el tiempo según México",c:"#7a1020",e:"⏳",h:"#ee7b87",
+ p:["Si un mexicano dice «ahorita voy», puede llegar en cinco minutos o en dos horas. La palabra viene de «ahora», pero con el diminutivo cambia de significado según la cara, el tono y la situación de quien la dice.","Hay incluso una escala no oficial. «Ahorita» puede significar «en este instante», «dentro de un rato» o «quizás mañana». Y «ahoritita», con otro diminutivo, suele ser aún más optimista, aunque no siempre más puntual.","Por eso los extranjeros se confunden tanto. Preguntan una hora exacta y reciben una respuesta amable pero vaga. La clave no está en la palabra, sino en el contexto y en la confianza entre las personas: entre amigos, nadie se enfada por esperar un poco. Una periodista alemana, que lleva tres años viviendo en Ciudad de México, cuenta que por fin aprendió a esperar.","Los lingüistas explican que el diminutivo en español no solo sirve para hablar de cosas pequeñas. También suaviza una petición, muestra cariño o evita sonar demasiado directo. Decir «ahorita» es, en el fondo, una manera de ser cortés y de dejar la puerta abierta."],
+ w:{ahorita:"in a bit (flexible)",diminutivo:"diminutive suffix",confunden:"they get confused",clave:"key",confianza:"trust",puntual:"punctual",suaviza:"softens","cortés":"polite","petición":"request",vaga:"vague","lleva tres años viviendo":"has been living for three years"}},
+{id:"cumbia",hs:[[0,""],[1,"Del Caribe al mundo"]],ph:{f:"ir a + infinitivo",m:"to be going to do something",ex:"Voy a bailar."},cat:"Música",t:"La cumbia: un ritmo que cruzó el continente",c:"#2a1b63",e:"🪘",h:"#a894f0",
+ p:["La cumbia nació en la costa caribe de Colombia, hace más de un siglo, de la mezcla de tres mundos: los tambores de las comunidades africanas, las flautas de los pueblos indígenas y las melodías traídas por los españoles.","Al principio se bailaba de noche, a la luz de las velas, y las mujeres movían sus faldas largas con una vela en la mano. Con el tiempo, la música salió de los pueblos y llegó a las ciudades, donde las orquestas la convirtieron en un ritmo de salón.","Desde Colombia viajó a México, Perú y Argentina, y en cada país cambió un poco: más rápida, más electrónica, más triste o más callejera. En Perú se mezcló con guitarras eléctricas; en Argentina nació la cumbia villera, que habla de la vida en los barrios.","Aun así, algo permanece igual. La cumbia se baila en pareja, tiene un compás fácil de seguir y siempre invita a salir a la pista, incluso a quien dice que no sabe bailar. Quizás ese sea el secreto de su éxito: no hace falta ser experto para disfrutarla. Hoy, cuando suena una cumbia en una fiesta, todos van a bailar, aunque no sepan los pasos."],
+ w:{tambores:"drums",mezcla:"mix",flautas:"flutes",velas:"candles",faldas:"skirts",orquestas:"orchestras",barrios:"neighborhoods",pareja:"couple, partner","compás":"beat, rhythm",pista:"dance floor","van a bailar":"they are going to dance","aunque no sepan":"even if they don't know"}},
+{id:"muertos",hs:[[0,""],[1,"La ofrenda"],[3,"Las visitas al cementerio"]],ph:{f:"tal vez + subjuntivo",m:"maybe (+ subjunctive)",ex:"Tal vez venga mañana."},cat:"Tradición",t:"El Día de Muertos no es el Halloween mexicano",c:"#8a3b00",e:"🌼",h:"#f2b84b",
+ p:["Cada año, entre el 31 de octubre y el 2 de noviembre, millones de familias en México preparan el Día de Muertos. No es una fiesta de miedo ni un Halloween mexicano: es una manera de recordar con alegría a los que ya no están.","En casa se arma una ofrenda, un altar con fotos de los familiares que murieron, velas, flores de cempasúchil y la comida favorita de cada persona. Puede haber pan de muerto, tamales, una botella de mezcal o incluso un cigarro, si a esa persona le gustaba.","Se cree que en esos días las almas regresan a visitar a su familia. Para ayudarlas a encontrar el camino, se hace una senda de pétalos naranjas desde la calle hasta la puerta. El olor de las flores y del copal, una resina que se quema como incienso, las guía hasta casa.","Las familias también visitan el cementerio, limpian las tumbas y pasan allí la noche con música y comida. Para los niños es una forma natural de aprender que la muerte forma parte de la vida, y que los que se fueron siguen vivos mientras alguien cuente sus historias. Si viajas a México en noviembre, vas a ver flores naranjas por todas partes, y tal vez alguien te invite a su ofrenda."],
+ w:{ofrenda:"offering, altar",flores:"flowers","pétalos":"petals",copal:"incense resin",almas:"souls",senda:"path",tumbas:"graves",cementerio:"cemetery",recordar:"to remember",incienso:"incense","vas a ver":"you will see","tal vez":"maybe, perhaps"}},
+{id:"lucanor",cat:"Clásicos",t:"El cuervo y el zorro",au:"Adaptación · El conde Lucanor, Don Juan Manuel (c. 1335)",c:"#3b2a14",e:"🧀",h:"#e8c36a",
+ ph:{f:"hay que + infinitivo",m:"one must / you have to (in general)",ex:"Hay que dormir ocho horas."},
+ secs:[
+ {h:"",p:["El conde Lucanor era un noble que siempre pedía consejo a su criado Patronio. Un día le dijo: «Patronio, un hombre me alaba mucho y me ofrece su ayuda, pero no sé si debo confiar en él. ¿Qué me aconsejas?»"]},
+ {h:"La historia del cuervo",p:["Patronio respondió: «Mi señor, escuche lo que le pasó a un cuervo. Un día, el cuervo encontró un gran pedazo de queso y se subió a un árbol para comerlo con calma. En ese momento pasaba un zorro que tenía mucha hambre.","Al ver el queso, el zorro empezó a pensar cómo podía quitárselo. «¡Qué hermoso eres!», le gritó. «Tus plumas son las más brillantes del bosque, y dicen que tu voz es aún más bella. ¿Por qué no cantas para mí?»","El cuervo, muy contento, abrió el pico para cantar. El queso cayó al suelo, y el zorro lo cogió y se fue corriendo."]},
+ {h:"La lección",p:["Patronio terminó: «Si alguien le alaba sin motivo, hay que preguntarse qué quiere conseguir. Las palabras bonitas a veces salen caras.» El conde le hizo caso y, desde ese día, dudó de todos los que lo adulaban."]}],
+ w:{consejo:"advice",criado:"servant",noble:"nobleman",alaba:"praises",ayuda:"help",confiar:"to trust",cuervo:"crow",pedazo:"piece",queso:"cheese",zorro:"fox",plumas:"feathers",brillantes:"shiny",pico:"beak","cayó":"fell","hay que":"one must","le hizo caso":"he followed her advice","sin motivo":"for no reason","a veces":"sometimes",adulaban:"flattered"}},
+{id:"lechera",cat:"Clásicos",t:"La lechera y su olla de leche",au:"Adaptación · fábula de Félix María Samaniego (1781)",c:"#1d4a5c",e:"🥛",h:"#9fd8e8",
+ ph:{f:"cuando + subjuntivo",m:"when (+ a future event)",ex:"Cuando llegue a casa, te llamo."},
+ secs:[
+ {h:"",p:["Una joven lechera iba al mercado con una olla de leche sobre la cabeza. Caminaba despacio por el camino y, mientras andaba, empezó a soñar."]},
+ {h:"Los sueños de la lechera",p:["«Cuando venda la leche», pensaba, «compraré cien huevos. De los huevos nacerán pollitos, los pollitos crecerán y los venderé a buen precio. Con ese dinero me compraré un vestido nuevo e iré a la fiesta del pueblo.","Todos los chicos me mirarán y me invitarán a bailar, pero yo les diré que no.» Y así, cada vez más contenta, la lechera caminaba más deprisa."]},
+ {h:"El final",p:["Entonces, sin darse cuenta, movió la cabeza con orgullo, como diciendo que no. La olla cayó al suelo y se rompió. La leche, los huevos, los pollitos y el vestido desaparecieron en un instante. Acababa de soñar con una fiesta y ahora volvía a casa con las manos vacías.","Moraleja: antes de contar los pollitos, hay que esperar a que nazcan."]}],
+ w:{lechera:"milkmaid",olla:"pot",mercado:"market",leche:"milk","soñar":"to dream",huevos:"eggs",pollitos:"chicks",vestido:"dress","cuando venda":"when I sell","compraré":"I will buy","nacerán":"will be born",orgullo:"pride","sin darse cuenta":"without realizing","acababa de":"had just","vacías":"empty",despacio:"slowly",deprisa:"quickly",moraleja:"moral of the story","hay que":"one must"}},
+{id:"burro",cat:"Clásicos",t:"El burro flautista",au:"Adaptación · fábula de Tomás de Iriarte (1782)",c:"#4a3a1a",e:"🎶",h:"#f4d98a",
+ ph:{f:"sin + infinitivo",m:"without doing something",ex:"Lo hice sin querer."},
+ secs:[{h:"",p:["Un burro caminaba por el campo cuando, de pronto, encontró una flauta que alguien había olvidado en la hierba. Se acercó, la olió con curiosidad y, sin querer, sopló sobre ella. La flauta sonó.","«¡Qué bien toco!», dijo el burro, muy orgulloso. «Y yo que creía que no sabía nada de música.»","Esta fábula nos enseña que a veces hacemos algo bien solo por casualidad, y que eso no nos convierte en expertos."]}],
+ w:{burro:"donkey",flauta:"flute",campo:"countryside",hierba:"grass","olió":"smelled","sopló":"blew",casualidad:"chance",orgulloso:"proud","de pronto":"suddenly","sin querer":"without meaning to","había olvidado":"had forgotten","se acercó":"he came closer","creía":"believed",expertos:"experts","fábula":"fable","a veces":"sometimes"}},
+{id:"cerditos",k:"kids",lvl:"A2",cat:"Cuento infantil",t:"Los tres cerditos",au:"Cuento popular · Nivel A2",c:"#7a3b12",e:"🐷",h:"#f7c59f",
+ ph:{f:"había una vez",m:"once upon a time",ex:"Había una vez un gallo muy listo."},
+ secs:[
+ {h:"",p:["Había una vez tres cerditos que vivían con su mamá. Un día, la mamá les dijo: «Ya sois grandes. Es hora de construir vuestra propia casa»."]},
+ {h:"Tres casas",p:["El primer cerdito hizo su casa de paja. Era muy rápido, pero la casa era frágil. El segundo cerdito hizo su casa de madera. El tercer cerdito trabajó mucho y construyó su casa con ladrillos.","Un día llegó un lobo feroz. Fue a la casa de paja y dijo: «¡Soplaré y soplaré y tu casa derribaré!». Sopló, y la casa de paja voló por el aire. El cerdito corrió a la casa de madera. El lobo sopló otra vez, y la casa de madera también cayó."]},
+ {h:"La casa de ladrillos",p:["Los dos cerditos corrieron a la casa de ladrillos. El lobo sopló y sopló, pero la casa no se movió. Al final, el lobo se cansó y se fue corriendo al bosque. Los tres cerditos vivieron felices en la casa de ladrillos. Moraleja: el trabajo bien hecho vale la pena."]}],
+ w:{"había una vez":"once upon a time",cerditos:"little pigs",construir:"to build",paja:"straw",madera:"wood",ladrillos:"bricks",lobo:"wolf","frágil":"fragile","construyó":"he built",feroz:"fierce","soplaré":"I will blow","derribaré":"I will knock down","se cansó":"he got tired","se fue corriendo":"he ran off",bosque:"forest",moraleja:"moral of the story","vale la pena":"is worth it"}},
+{id:"liebre",k:"kids",lvl:"A2",cat:"Cuento infantil",t:"La liebre y la tortuga",au:"Fábula clásica · Nivel A2",c:"#285a3a",e:"🐢",h:"#a8e0b8",
+ ph:{f:"sin parar",m:"without stopping",ex:"Caminó sin parar durante una hora."},
+ secs:[
+ {h:"",p:["Una liebre muy rápida siempre se reía de la tortuga. «¡Eres tan lenta!», le decía. Un día, la tortuga le contestó: «Corramos una carrera. Yo voy a ganar»."]},
+ {h:"La carrera",p:["Todos los animales del bosque fueron a mirar. La liebre salió corriendo y dejó muy atrás a la tortuga. Estaba tan segura de ganar que se detuvo junto a un árbol y se durmió.","La tortuga siguió caminando, paso a paso, sin parar. Cuando la liebre se despertó, la tortuga ya estaba cerca de la meta. La liebre corrió con todas sus fuerzas, pero llegó tarde."]},
+ {h:"La lección",p:["¡La tortuga ganó la carrera! Los animales aplaudieron. La liebre aprendió una lección importante: no hay que burlarse de los demás, y despacio, pero sin parar, se llega lejos."]}],
+ w:{liebre:"hare",tortuga:"tortoise",lenta:"slow",carrera:"race",bosque:"forest","voy a ganar":"I am going to win","se detuvo":"she stopped","se durmió":"she fell asleep","paso a paso":"step by step","sin parar":"without stopping",meta:"finish line","llegó tarde":"she arrived late",aplaudieron:"they applauded","hay que":"one must",burlarse:"to make fun","despacio":"slowly"}},
+{id:"gallo",k:"kids",lvl:"A2",cat:"Cuento infantil",t:"Pancho, el gallo que perdió la voz",au:"Cuento original · Nivel A2",c:"#7a5a00",e:"🐓",h:"#ffe28a",
+ ph:{f:"poco a poco",m:"little by little",ex:"Poco a poco, aprendo más español."},
+ secs:[
+ {h:"",p:["En un pueblo pequeño de México vivía un gallo llamado Pancho. Todas las mañanas cantaba muy fuerte y todo el pueblo se despertaba."]},
+ {h:"Sin voz",p:["Una mañana, Pancho abrió el pico, pero no salió ningún sonido. ¡Había perdido la voz! El pueblo siguió durmiendo y los niños llegaron tarde a la escuela.","Lupita, una niña muy lista, tuvo una idea. Preparó un té caliente con miel y limón y se lo dio al gallo. Pancho bebió despacio. Poco a poco, la voz empezó a volver."]},
+ {h:"¡Quiquiriquí!",p:["Al día siguiente, el sol salió y Pancho cantó: «¡Quiquiriquí!». Todo el pueblo se despertó contento. Desde entonces, cada mañana, Lupita le lleva un té con miel antes de cantar."]}],
+ w:{gallo:"rooster",pueblo:"town, village",pico:"beak","había perdido":"he had lost",voz:"voice",escuela:"school",lista:"clever",miel:"honey","limón":"lemon",despacio:"slowly","poco a poco":"little by little","se despertó":"woke up","cada mañana":"every morning",contento:"happy","desde entonces":"ever since"}},
+{id:"oaxaca",k:"travel",lvl:"B1",cat:"Blog de viajes",t:"Tres días en Oaxaca, México",au:"Blog de viajes · Nivel B1",c:"#0f4c4a",e:"🌶️",h:"#7fd6cf",
+ ph:{f:"acabar de + infinitivo",m:"to have just done something",ex:"Acabo de volver de viaje."},
+ secs:[
+ {h:"",p:["Acabo de volver de Oaxaca y todavía sueño con sus sabores. Llegué un jueves por la tarde, y desde el primer momento la ciudad me conquistó con sus calles de colores y su música."]},
+ {h:"Comer como un oaxaqueño",p:["Lo primero que hice fue probar el mole negro, una salsa espesa que lleva chocolate y chiles. Después, en el mercado 20 de Noviembre, comí tlayudas, unas tortillas grandes con frijoles y queso. Si vas, tienes que probar también el mezcal, una bebida que se hace con agave."]},
+ {h:"Un viaje al pasado",p:["El sábado visité Monte Albán, una antigua ciudad zapoteca construida en lo alto de una montaña. Mientras subía las escaleras, imaginaba cómo vivía la gente hace más de dos mil años. La vista del valle era increíble."]},
+ {h:"Antes de ir",p:["Lleva zapatos cómodos y protector solar. Si puedes, pasa por el zócalo por la noche: siempre hay música y mucha gente. Volveré el año que viene, y esta vez voy a quedarme una semana entera."]}],
+ w:{"acabo de volver":"I have just come back",sabores:"flavors",mole:"mole (sauce)",espesa:"thick",mercado:"market",tlayudas:"large Oaxacan tortillas",frijoles:"beans",mezcal:"mezcal",agave:"agave","tienes que":"you have to",zapoteca:"Zapotec","montaña":"mountain",valle:"valley","increíble":"incredible","protector solar":"sunscreen","zócalo":"main square","volveré":"I will come back","voy a quedarme":"I am going to stay"}},
+{id:"cartagena",k:"travel",lvl:"B1",cat:"Blog de viajes",t:"Cartagena de Indias, Colombia: murallas y color",au:"Blog de viajes · Nivel B1",c:"#7a2f1d",e:"🏰",h:"#f5a98f",
+ ph:{f:"ir a + infinitivo",m:"to be going to do something",ex:"Voy a visitar el castillo."},
+ secs:[
+ {h:"",p:["Cartagena es una de las ciudades más bonitas del Caribe. Está rodeada por murallas del siglo XVII que protegían la ciudad de los piratas. Pasé tres días caminando por sus calles, y cada esquina tenía una sorpresa."]},
+ {h:"Dentro de las murallas",p:["En el centro histórico, las casas son de colores brillantes y los balcones están llenos de flores. Por las tardes me sentaba en una plaza a tomar un jugo de lulo, una fruta muy ácida, mientras pasaban las palenqueras, mujeres con vestidos de colores que llevan la fruta sobre la cabeza."]},
+ {h:"Getsemaní y el atardecer",p:["Mi barrio favorito fue Getsemaní, famoso por su arte callejero y su ambiente de fiesta. Al atardecer subí al Castillo de San Felipe de Barajas, una de las fortalezas más grandes que construyeron los españoles en América. Desde arriba, el mar y la ciudad parecían de otro mundo."]},
+ {h:"Para tu viaje",p:["La mejor hora para caminar es temprano, antes del calor. Lleva dinero en efectivo para los mercados y bebe mucha agua. Si tienes la oportunidad, vas a ver por qué muchos viajeros dicen que Cartagena enamora."]}],
+ w:{murallas:"city walls",piratas:"pirates",esquina:"corner",sorpresa:"surprise",balcones:"balconies","jugo de lulo":"lulo fruit juice","ácida":"sour, tart",palenqueras:"traditional fruit sellers","arte callejero":"street art",atardecer:"sunset",fortalezas:"fortresses",calor:"heat",efectivo:"cash","vas a ver":"you are going to see",enamora:"makes you fall in love"}}
+];
+var DAYS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],ALL={};
+S.forEach(s=>{for(var k in s.w)ALL[k]=s.w[k]});
+var D={words:[],stories:[],read:[],days:[],spark:{},dict:{},arch:[],sr:{},wa:{},rd:{},rv:{}};
+try{var r=JSON.parse(localStorage.getItem("sob2")||"null");if(r)D=Object.assign(D,r)}catch(e){}
+D.dict=D.dict||{};D.arch=D.arch||[];D.sr=D.sr||{};D.wa=D.wa||{};D.rd=D.rd||{};D.rv=D.rv||{};Object.assign(ALL,D.dict);D.arch.forEach(x=>Object.assign(ALL,x.w));prune();
+var app=document.getElementById("app"),mg={sel:null,done:[],bad:null,ord:[]},fl={list:[],i:0,got:0,flip:false},ch={q:[],i:0,sc:0,pick:null},lib="w",cat="Todo",open={};
+var busy=false,tried=false,gm="",TOPICS=["food and drink","music","film and series","sport","history","traditions and festivals","language and expressions","cities and travel","science and nature","art and literature","everyday life","technology and society"],LENS=["short (about 90 words, exactly one section)","medium (about 180 words, 3 sections)","long (about 320 words, 4 or 5 sections)"],PAL=[["#3d1d0a","#d9a066"],["#14432f","#7fc29b"],["#7a1020","#ee7b87"],["#2a1b63","#a894f0"],["#8a3b00","#f2b84b"]];
+function secs(s){if(s.secs)return s.secs;var hs=s.hs||[[0,""]];return hs.map((x,i)=>({h:x[1],p:s.p.slice(x[0],hs[i+1]?hs[i+1][0]:undefined)}))}
+function dayN(){var d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+var NEWSIDS=["laliga","quintonil","bolanegra","china-lat"];
+function isNews(s){return s.k==="news"||NEWSIDS.indexOf(s.id)>-1}
+function rot(){var L=S.filter(s=>!isNews(s)),o=dayN()%L.length;return L.slice(o).concat(L.slice(0,o))}
+function ageOf(a){var p=String(a.d||"").split("-");return p.length<3?0:dayN()-Math.round(new Date(+p[0],+p[1]-1,+p[2])/864e5)}
+function prune(){var n=D.arch.length;D.arch=D.arch.filter(a=>has(D.stories,a.id)||ageOf(a)<=(a.k==="news"?7:30));if(D.arch.length!==n)save()}
+function every(){return D.arch.concat(S)}
+function tdy(){return D.arch.filter(x=>x.d===tk()&&x.k!=="kids"&&x.k!=="travel").sort((a,b)=>(a.n||0)-(b.n||0))}
+function grp(s){return s.k==="news"?"Noticias archivadas":s.k==="kids"||s.cat==="Clásicos"?"Cuentos y fábulas":s.k==="travel"?"Blog de viajes":"Cultura y lugares"}
+function exp(){var T=tdy().map(x=>x.id);return D.arch.concat(rot()).filter(s=>NEWSIDS.indexOf(s.id)<0&&T.indexOf(s.id)<0)}
+function all(){return D.arch.concat(rot())}
+function sod(){return tdy()[0]||rot()[0]}
+function mw(){return Object.keys(sod().w).slice(0,4)}
+function cl(x,k){var r=String(x).replace(/[<>&]/g,"");return k?r.replace(/["']/g,""):r}
+function rr(){var v=(location.hash.slice(1)||"today").split("/")[0];if(v==="today"||v==="explore")render()}
+function mk(x,i){
+  if(!x||!x.t||!x.cat||!Array.isArray(x.secs)||!x.w||typeof x.w!=="object")return null;
+  var sc=x.secs.filter(q=>q&&Array.isArray(q.p)).map(q=>({h:cl(q.h||""),p:q.p.map(z=>cl(z))})),txt=sc.map(q=>q.p.join(" ")).join(" ").toLowerCase(),w={};
+  Object.keys(x.w).forEach(k=>{var kk=cl(k,1).toLowerCase();if(kk&&txt.indexOf(kk)>-1)w[kk]=cl(x.w[k],1)});
+  if(!sc.length||Object.keys(w).length<4)return null;
+  var g={},hd=x.hang,bu=x.bub;
+  if(hd&&/^[a-záéíóúñü ]{3,18}$/i.test(String(hd.a||"").trim()))g.h={a:String(hd.a).trim().toLowerCase(),c:cl(hd.c||""),m:cl(hd.m||"",1)};
+  if(bu&&Array.isArray(bu.g)&&bu.g.length===3&&bu.g.every(a=>Array.isArray(a)&&a.length===3)&&Array.isArray(bu.n)&&bu.n.length>=3&&bu.o){
+    var a9=bu.g.reduce((a,b)=>a.concat(b),[]).concat([bu.o]).map(z=>cl(z,1));
+    if(new Set(a9.map(z=>z.toLowerCase())).size===10)g.b={g:[a9.slice(0,3),a9.slice(3,6),a9.slice(6,9)],n:bu.n.slice(0,3).map(z=>cl(z,1)),o:a9[9]};
+  }
+  var ph=x.ph&&x.ph.f?{f:cl(x.ph.f,1),m:cl(x.ph.m||""),ex:cl(x.ph.ex||"")}:null;
+  var k=["news","place","culture","kids","travel"].indexOf(x.k)>-1?x.k:"",lv=/^(A1|A2|B1|B2|C1|C2)$/.test(x.lvl)?x.lvl:"";
+  var sr=(Array.isArray(x.src)?x.src:[]).filter(q=>q&&/^https:\/\//.test(String(q.u||""))).slice(0,3).map(q=>({n:cl(q.n||"fuente",1).slice(0,60)||"fuente",u:String(q.u).replace(/["'<>\s]/g,"")}));
+  var au={news:"Noticias de la semana · resumen original",place:"Lugares y cultura",culture:"Lugares y cultura",kids:"Cuento infantil",travel:"Blog de viajes"}[k]||"";
+  return{id:"g"+tk()+"-"+i,d:tk(),n:i,k:k,lvl:lv,au:au?au+(lv?" · Nivel "+lv:""):"",src:sr,cat:cl(x.cat),t:cl(x.t),e:cl(x.e||"📖").slice(0,8),c:PAL[i%5][0],h:PAL[i%5][1],secs:sc,ph:ph,w:w,g:g};
+}
+function genBox(){
+  var n=tdy().length;
+  if(busy)return '<p class="hint c">✨ Writing today’s stories… they appear as they’re ready (about 2 minutes). '+n+' ready.</p>';
+  if(n)return "";
+  return '<div class="gb">'+(gm?'<p>'+gm+'</p>':'<p>Today’s stories haven’t been written yet.</p>')+'<button class="chip on" data-gen="1">✨ Write today’s stories</button></div>';
+}
+async function gen(manual){
+  if(busy||(!srv()&&D.arch.some(x=>x.d===tk())))return;
+  if(!manual){if(tried)return;tried=true}
+  if(srv())return genSrv();
+  var sm=null;try{if(window.claude&&claude.use)sm=await claude.use("sample")}catch(e){}
+  if(!sm){gm="Daily stories need Claude access, which isn’t available here. Showing today’s picks from the library.";rr();return}
+  busy=true;gm="";rr();
+  var avoid=all().slice(0,20).map(x=>x.t).join(" | "),n=dayN();
+  var jobs=LENS.map((len,i)=>sm.json("You write for a Spanish-learning app for intermediate learners (B1-B2). Today is "+new Date().toDateString()+". Write ONE magazine-style story in natural Spanish about this theme from the Spanish-speaking world: "+TOPICS[(n*3+i)%TOPICS.length]+". Pick something specific and surprising, not the obvious cliché. Use true, well-known facts only, in a warm human voice. Do not repeat any of these already-covered titles: "+avoid+". Length: "+len+". Each section has a short heading (empty string for the first section) and 1-2 paragraphs. Use a mix of tenses (present, preterite, imperfect, present perfect, future, plus conditional or subjunctive where natural) and everyday constructions such as acabar de + infinitive, ir a + infinitive, llevar + gerund, tener que, volver a, seguir + gerund, hay que, tal vez + subjunctive. Return ONLY one JSON object, no markdown: {\"cat\": a one or two word Spanish category, \"t\": Spanish headline, \"e\": one emoji, \"secs\": [{\"h\": heading or empty string, \"p\": [paragraph strings]}], \"ph\": {\"f\": one everyday construction that appears in the text, e.g. acabar de + infinitivo, \"m\": its English meaning, \"ex\": a short Spanish example sentence}, \"w\": {14 to 18 useful words or short phrases, each copied EXACTLY as written in the text, lowercase, with a short English meaning}, \"hang\": {\"a\": a Spanish word or short phrase closely related to the story (lowercase, letters and spaces only, 4 to 16 letters), \"c\": a one-sentence Spanish clue for it, \"m\": its English meaning}, \"bub\": {\"g\": [three groups of exactly 3 single Spanish words each, every group sharing one subject related to the story], \"n\": [three short Spanish group names], \"o\": one more single word related to the theme that fits none of the groups}}.",{cache:false}).then(x=>mk(x,i)));
+  var res=await Promise.allSettled(jobs),ns=res.filter(r=>r.status==="fulfilled"&&r.value).map(r=>r.value);
+  if(ns.length){D.arch=ns.concat(D.arch).slice(0,45);ns.forEach(x=>Object.assign(ALL,x.w));mg={sel:null,done:[],bad:null,ord:[]};bb=null;hg=null;save()}
+  else{var c=res[0]&&res[0].reason&&res[0].reason.code;gm=c==="not_granted"?"Claude access was declined, so new stories can’t be written. Reload the page and tap Allow to try again.":"Couldn’t write today’s stories"+(c?" ("+c+")":"")+". Tap to try again."}
+  busy=false;rr();
+}
+var bb=null,hg=null;
+var GAMES={
+sobremesa:{h:{a:"la sobremesa",c:"La conversación tranquila después de comer, con la mesa todavía servida.",m:"table talk after a meal"},b:{g:[["plato","copa","tazas"],["charla","conversación","anécdotas"],["cartas","dominó","partida"]],n:["En la mesa","Hablar","Juegos"],o:"prisa"}},
+laliga:{h:{a:"el derbi",c:"Un partido entre dos equipos de la misma ciudad.",m:"the local derby"},b:{g:[["Barcelona","Madrid","Sevilla"],["victoria","empate","derrota"],["entrenadores","aficionados","árbitros"]],n:["Equipos","Resultados","Gente del fútbol"],o:"estadio"}},
+quintonil:{h:{a:"la gastronomía",c:"El arte de cocinar y comer bien.",m:"gastronomy"},b:{g:[["Lima","Bogotá","Guadalajara"],["torta","tequila","birria"],["chefs","cocina","receta"]],n:["Ciudades","Comida y bebida de Jalisco","En la cocina"],o:"premio"}},
+bolanegra:{h:{a:"los festivales",c:"Eventos de cine como San Sebastián o Toronto.",m:"the festivals"},b:{g:[["Toronto","Cannes","Venecia"],["directores","actores","espectadores"],["cines","salas","plataforma"]],n:["Festivales","Gente del cine","Dónde verla"],o:"Óscar"}},
+"china-lat":{h:{a:"el comercio",c:"El intercambio de productos entre países.",m:"trade"},b:{g:[["Perú","Chile","Colombia"],["puerto","barcos","mercancías"],["litio","cobre","petróleo"]],n:["Países","Comercio marítimo","Recursos"],o:"cumbre"}},
+mate:{h:{a:"en ronda",c:"Así se pasa el mate: de una persona a otra, en círculo.",m:"in a round"},b:{g:[["vaso","bombilla","termo"],["Argentina","Uruguay","Paraguay"],["plaza","playa","oficina"]],n:["Objetos del mate","Países","Dónde tomarlo"],o:"yerba"}},
+ahorita:{h:{a:"ahorita",c:"En México puede significar «ahora», «pronto» o «luego».",m:"in a bit (flexible)"},b:{g:[["ahora","luego","mañana"],["poquito","ratito","cafecito"],["amable","cortés","puntual"]],n:["Tiempo","Diminutivos","Cualidades"],o:"reloj"}},
+cumbia:{h:{a:"en pareja",c:"Así se baila la cumbia: con otra persona.",m:"as a couple"},b:{g:[["tambores","flautas","guitarras"],["Colombia","México","Perú"],["pareja","pista","compás"]],n:["Instrumentos","Países","El baile"],o:"faldas"}},
+muertos:{h:{a:"la ofrenda",c:"El altar con fotos, velas y flores que se pone en casa.",m:"the offering, altar"},b:{g:[["velas","fotos","pan"],["cempasúchil","copal","pétalos"],["cementerio","tumba","casa"]],n:["En el altar","Flores y aromas","Lugares"],o:"alma"}},
+lucanor:{h:{a:"la moraleja",c:"La lección que enseña un cuento.",m:"the moral"},b:{g:[["cuervo","zorro","ave"],["conde","criado","señor"],["plumas","pico","alas"]],n:["Animales","Personajes","Partes del ave"],o:"queso"}},
+lechera:{h:{a:"los sueños",c:"Lo que imagina la lechera mientras camina.",m:"the dreams"},b:{g:[["pollitos","gallinas","vacas"],["leche","huevos","mantequilla"],["vestido","fiesta","baile"]],n:["Animales de granja","Alimentos","La fiesta soñada"],o:"mercado"}},
+burro:{h:{a:"de pronto",c:"Significa «de repente», «sin avisar».",m:"suddenly"},b:{g:[["burro","caballo","mula"],["flauta","nota","melodía"],["hierba","camino","árbol"]],n:["Animales","Música","En el campo"],o:"casualidad"}}
+};
+function gmz(s){var g=GAMES[s.id]||s.g||{};if(!g.h){var k=Object.keys(s.w).filter(x=>/^[a-záéíóúñ ]{4,14}$/.test(x))[0]||Object.keys(s.w)[0];g={h:{a:k,c:s.w[k],m:s.w[k]},b:g.b}}return g}
+function nz(c){return c.toLowerCase().replace(/ñ/g,"\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0001/g,"ñ")}
+function isL(c){return /[a-zñáéíóúü]/i.test(c)}
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function bInit(){
+  var g=gmz(sod());
+  if(!g.b){D.spark[tk()]=2;save();bb=null;return}
+  var ws=[];g.b.g.forEach((a,i)=>a.forEach(w=>ws.push({w:w,gi:i})));ws.push({w:g.b.o,gi:-1});
+  bb={ws:shuf(ws),sel:[],done:[],bad:false,n:g.b.n};
+}
+function bubH(){
+  var h='<div class="pn gm"><div class="cat">Juego · Burbujas</div><p class="pd">Pick 3 words that belong together. Find 3 groups; one word is the odd one out.</p>';
+  bb.done.forEach(gi=>{h+='<div class="sg"><b>'+bb.n[gi]+'</b><span>'+bb.ws.filter(x=>x.gi===gi).map(x=>x.w).join(" · ")+'</span></div>'});
+  if(bb.done.length===3)return h+'<div class="sg odd"><b>La que sobra</b><span>'+bb.ws.filter(x=>x.gi===-1)[0].w+'</span></div><button class="btn" data-nx="1">Siguiente</button></div>';
+  h+='<div class="bbs">';
+  bb.ws.forEach((x,i)=>{if(has(bb.done,x.gi))return;var z=92+((i*53)%30);h+='<button class="bub'+(has(bb.sel,i)?(bb.bad?" x":" s"):"")+'" style="width:'+z+'px;height:'+z+'px" data-bb="'+i+'">'+x.w+'</button>'});
+  return h+'</div></div>';
+}
+function hInit(){var g=gmz(sod());hg={a:g.h.a,c:g.h.c,m:g.h.m,g:[],bad:0,e:sod().e}}
+function hDone(){return hg.a.split("").every(c=>!isL(c)||has(hg.g,nz(c)))}
+function hangH(){
+  var h='<div class="pn gm"><div class="cat">Juego · Ahorcado</div><div class="big sm">Palabra '+hg.e+'</div><p class="pd">'+hg.c+'</p><div class="hw">';
+  hg.a.split(" ").forEach(wd=>{h+='<span class="wd">'+wd.split("").map(c=>'<i>'+(!isL(c)||has(hg.g,nz(c))?c:"")+'</i>').join("")+'</span>'});
+  h+='</div>';
+  if(hDone())return h+'<p class="pd">¡Correcto! <b>'+hg.a+'</b> = '+hg.m+'. Added to your flashcards.</p><button class="btn" data-nx="2">Abrir la historia</button></div>';
+  h+='<p class="pd">Errores: '+hg.bad+'</p><div class="kb">';
+  ["qwertyuiop","asdfghjklñ","zxcvbnm"].forEach(r=>{h+='<div>';r.split("").forEach(k=>{var u=has(hg.g,k),ok=u&&nz(hg.a).indexOf(k)>-1;h+='<button class="key'+(u?(ok?" ok":" no"):"")+'" data-k="'+k+'"'+(u?" disabled":"")+'>'+k.toUpperCase()+'</button>'});h+='</div>'});
+  return h+'</div></div>';
+}
+function guess(k){
+  if(!hg||hDone()||has(hg.g,k))return;
+  hg.g.push(k);
+  if(nz(hg.a).indexOf(k)<0)hg.bad++;
+  else if(hDone()&&!has(D.words,hg.a))addW(hg.a,hg.m)
+  render();
+}
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;var k=(e.key||"").toLowerCase();if(hg&&(D.spark[tk()]||0)===2&&/^[a-zñ]$/.test(k)&&(location.hash.slice(1)||"today")==="today")guess(k)});
+var INT=[0,1,3,7,14,30];
+function addW(w,m){if(!has(D.words,w)){D.words.push(w);D.wa[w]=dayN();D.sr[w]={b:0,due:dayN(),l:0}}if(m)D.dict[w]=ALL[w]=m;save()}
+function srOf(w){return D.sr[w]||(D.sr[w]={b:0,due:D.wa[w]||dayN(),l:0})}
+function dueL(){var t=dayN();return D.words.filter(w=>ALL[w]&&srOf(w).due<=t).sort((a,b)=>srOf(a).b-srOf(b).b)}
+function nxt(w,g){return g===0?0:INT[Math.min(5,srOf(w).b+(g===2?2:1))]}
+function dl(d){return d===0?"<1d":d+"d"}
+function nextDue(){var t=dayN(),m=Math.min.apply(null,D.words.filter(w=>ALL[w]).map(w=>srOf(w).due));return isFinite(m)&&m>t?" Next review in "+(m-t)+" day"+(m-t>1?"s":"")+".":""}
+function grade(g){
+  fl.rq=fl.rq||{};
+  var w=fl.list[fl.i],r=srOf(w);
+  if(g===0){r.b=0;r.due=dayN();r.l=(r.l||0)+1;if((fl.rq[w]||0)<2){fl.rq[w]=(fl.rq[w]||0)+1;fl.list.push(w)}}
+  else{r.b=Math.min(5,r.b+(g===2?2:1));r.due=dayN()+INT[r.b];fl.got++}
+  var rv=D.rv[dayN()]||(D.rv[dayN()]={n:0,ok:0});rv.n++;if(g>0)rv.ok++;
+  fl.i++;fl.flip=false;if(fl.i>=fl.list.length)act();
+  save();render();
+}
+function recap(){
+  var t=dayN(),w0=t-6,b=bk("Weekly recap"),ds=["D","L","M","X","J","V","S"];
+  var nw=D.words.filter(w=>ALL[w]&&(D.wa[w]||0)>=w0),rv=[],tot=0,ok=0;
+  for(var i=w0;i<=t;i++){var r=D.rv[i]||{n:0,ok:0};rv.push(r.n);tot+=r.n;ok+=r.ok}
+  var rd=D.read.filter(id=>(D.rd[id]||0)>=w0).length,ad=0;
+  for(var j=6;j>=0;j--){var x=new Date();x.setDate(x.getDate()-j);if(has(D.days,tk(x)))ad++}
+  var mas=D.words.filter(w=>ALL[w]&&srOf(w).b>=4).length,hard=D.words.filter(w=>ALL[w]&&(srOf(w).l||0)>0).sort((a,c)=>srOf(c).l-srOf(a).l).slice(0,5),mx=Math.max.apply(null,rv.concat([1]));
+  var row=w=>'<div class="rw"><b>'+cap(w)+'</b><span>'+ALL[w]+'</span></div>';
+  var h=b+'<div class="rc"><div><b>'+nw.length+'</b>new words</div><div><b>'+tot+'</b>cards reviewed</div><div><b>'+(tot?Math.round(ok/tot*100)+"%":"–")+'</b>recalled</div><div><b>'+rd+'</b>stories read</div><div><b>'+ad+'/7</b>days active</div><div><b>'+mas+'</b>well known</div></div>';
+  h+='<h3 class="rh3">Reviews per day</h3><div class="bars">';
+  rv.forEach((n,i)=>{var x=new Date();x.setDate(x.getDate()-(6-i));h+='<div><i style="height:'+Math.round(n/mx*70+(n?6:2))+'px"></i><small>'+ds[x.getDay()]+'</small></div>'});
+  h+='</div><h3 class="rh3">New this week</h3>'+(nw.length?nw.slice(-12).reverse().map(row).join(""):'<p class="hint">No new words yet this week.</p>');
+  if(hard.length)h+='<h3 class="rh3">Worth another look</h3>'+hard.map(row).join("");
+  return h+'<p style="text-align:center;margin-top:24px"><a class="btn" href="#flash">Review '+dueL().length+' due</a></p>';
+}
+function srv(){return !(window.claude&&claude.use)}
+async function genSrv(){
+  busy=true;gm="";rr();
+  for(var t=0;t<90;t++){
+    try{
+      var r=await fetch("/api/stories?date="+encodeURIComponent(tk())),j=await r.json();
+      var ns=(j.stories||[]).map((x,i)=>mk(x,x&&x.i!=null?x.i:i)).filter(Boolean);
+      if(ns.length){var ids=ns.map(x=>x.id);D.arch=ns.concat(D.arch.filter(a=>ids.indexOf(a.id)<0)).slice(0,120);ns.forEach(x=>Object.assign(ALL,x.w));save();rr()}
+      if(!j.pending){if(!ns.length)gm="Couldn’t write today’s stories"+(j.detail?": "+j.detail:j.error?": "+j.error:"")+". Tap to try again.";break}
+    }catch(e){gm="Couldn’t reach the story server. Tap to try again.";break}
+    await new Promise(z=>setTimeout(z,5000));
+  }
+  busy=false;rr();
+}
+function save(){try{localStorage.setItem("sob2",JSON.stringify(D))}catch(e){}}
+function has(a,x){return a.indexOf(x)>-1}
+function tog(a,x){var i=a.indexOf(x);i>-1?a.splice(i,1):a.push(x);save()}
+function tk(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function act(){if(!has(D.days,tk()))D.days.push(tk());save()}
+function shuf(a){return a.slice().sort(()=>Math.random()-.5)}
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
+function byId(id){return every().filter(s=>s.id===id)[0]}
+function streak(){var n=0,d=new Date();if(!has(D.days,tk(d)))d.setDate(d.getDate()-1);while(has(D.days,tk(d))){n++;d.setDate(d.getDate()-1)}return n}
+function bmI(on){return '<svg viewBox="0 0 24 24" width="30" height="30" fill="'+(on?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg>'}
+function bk(t){return '<div class="bar"><button class="x" data-back="1">←</button><span>'+t+'</span></div>'}
+function lk(s){return s.id===sod().id&&tdy().length>0&&(D.spark[tk()]||0)<3}
+function card(s){var l=lk(s);return '<a class="sc" href="#'+(l?"today":"story/"+s.id)+'" style="--c:'+s.c+';--h:'+s.h+'"><div class="hero">'+s.e+'</div><div class="sb"><div class="cat">'+s.cat+(s.lvl?" · "+s.lvl:"")+'</div><div class="st">'+s.t+'</div></div>'+(has(D.read,s.id)?'<div class="chk">✓</div>':'')+(s.d===tk()?'<div class="nw">NUEVO HOY</div>':'')+(s.k==="news"&&s.d!==tk()&&!has(D.stories,s.id)?'<div class="nw">SE BORRA EN '+Math.max(0,7-ageOf(s))+' D</div>':'')+'<div class="bm" data-bm="'+s.id+'">'+bmI(has(D.stories,s.id))+'</div>'+(l?'<div class="lock">Finish today’s Spark to unlock</div>':'')+'</a>'}
+function mark(s,p){return p.replace(new RegExp("(^|[^a-záéíóúñ])("+Object.keys(s.w).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(?![a-záéíóúñ])","gi"),(m,a,w)=>a+'<button class="w'+(has(D.words,w.toLowerCase())?" sv":"")+'" data-w="'+w.toLowerCase()+'">'+w+'</button>')}
+function cdH(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.floor((m-n)/1000);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>(x<10?"0":"")+x).join(":").split("").map(c=>c===":"?"<i>:</i>":"<b>"+c+"</b>").join("")}
+function today(){
+  var T=tdy(),sp=D.spark[tk()]||0;
+  var h='<h1 class="day">'+DAYS[new Date().getDay()]+'</h1><p class="lead">¿Un ratito de español? 1 palabra, 2 juegos y '+(T.length||5)+' historias nuevas.</p>'+genBox();
+  if(T.length){
+    if(sp===1&&!bb){bInit();sp=D.spark[tk()]||0}
+    if(sp===2&&!hg)hInit();
+    if(sp<3)h+='<div class="pgb"><i style="width:'+Math.round(sp/3*100)+'%"></i></div>';
+    if(sp===0)h+='<div class="pn"><div class="cat">Palabra del día</div><div class="big">'+mw()[0]+'</div><p class="pd">'+ALL[mw()[0]]+' <button class="say" data-say="'+mw()[0]+'">🔊</button></p><button class="btn" data-a="1">Siguiente</button></div>';
+    else if(sp===1)h+=bubH();
+    else if(sp===2)h+=hangH();
+    T.forEach(s=>h+=card(s));
+  }else if(!busy)h+='<p class="hint c">While you wait, Explore has kids’ stories, travel blogs and culture to read.</p>';
+  h+='<div class="pn"><div class="big">Today’s Challenge</div><p class="pd">Review the important stuff</p><a class="btn" href="#chal">Practice</a></div><div class="nx">Próxima historia en<div class="cd" id="cd">'+cdH()+'</div></div>';
+  return h;
+}
+function explore(){
+  var cs=["Todo","Cuentos y fábulas","Blog de viajes","Cultura y lugares","Noticias archivadas"],h='<h1 class="pt">Explore</h1><p class="hint">Kids’ stories, travel blogs and culture to read at your own pace. Past news is archived here for 7 days; bookmark a story to keep it.</p><div class="chips">';
+  cs.forEach(c=>h+='<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>');
+  h+='</div>';exp().filter(s=>cat==="Todo"||grp(s)===cat).forEach(s=>h+=card(s));return h;
+}
+function library(){
+  var h='<div class="seg"><button class="'+(lib==="w"?"on":"")+'" data-lib="w">Highlights</button><button class="'+(lib==="s"?"on":"")+'" data-lib="s">Stories</button></div>';
+  if(lib==="w"){
+    h+='<a class="fcb" href="#flash"><div><b>Flashcards</b><br>'+dueL().length+' due today</div><span>🗂️</span></a>';
+    if(!D.words.length)h+='<p class="hint">No highlights yet. Tap highlighted words in any story and they’ll show up here.</p>';
+    D.words.slice().reverse().forEach(w=>h+='<div class="wl"><span data-m="'+w+'">'+cap(w)+'</span><small class="bx">'+"●".repeat(srOf(w).b)+"○".repeat(5-srOf(w).b)+'</small>'+(open[w]?'<small>'+ALL[w]+'</small>':'')+'<button class="x" data-rm="'+w+'">×</button></div>');
+  }else{
+    var l=every().filter(s=>has(D.stories,s.id));
+    if(!l.length)h+='<p class="hint">No saved stories yet. Tap the bookmark on any story.</p>';
+    l.forEach(s=>h+=card(s));
+  }
+  return h;
+}
+function practice(){
+  var ds=["D","L","M","X","J","V","S"],h='<div class="top"><div class="wk">';
+  for(var i=6;i>=0;i--){var x=new Date();x.setDate(x.getDate()-i);var on=has(D.days,tk(x));h+='<div><small>'+ds[x.getDay()]+'</small><span class="'+(on?"on":"")+'">'+(on?"✓":"")+'</span></div>'}
+  return h+'</div><div class="stk">'+streak()+' 🔥</div></div><h2 class="rl">Ready to level up?</h2><div class="hs"><div class="pc"><div class="art">🗂️</div><h3>Flashcards · '+dueL().length+' due</h3><a class="btn" href="#flash">Practice</a></div><div class="pc"><div class="art y">🍊</div><h3>Today’s Challenge</h3><a class="btn" href="#chal">Practice</a></div><div class="pc"><div class="art r">📈</div><h3>Weekly recap</h3><a class="btn" href="#recap">See it</a></div></div>';
+}
+function flash(){
+  var b=bk("Flashcards");
+  if(!D.words.length)return b+'<div class="pn">No words yet. Tap highlighted words in stories and they’ll show up here.</div>';
+  if(!fl.list.length)return b+'<div class="pn"><div class="big">¡Al día!</div><p class="pd">Nothing is due right now.'+nextDue()+'</p><button class="btn" data-pa="1">Practice all anyway</button></div>';
+  if(fl.i>=fl.list.length)return b+'<div class="pn"><div class="big">'+fl.got+' ✓</div><p class="pd">¡Listo! Words you knew this round. Missed words come back sooner.</p><a class="btn" href="#practice">Done</a></div>';
+  var w=fl.list[fl.i],r=srOf(w);
+  return b+'<p class="hint c">'+(fl.i+1)+' / '+fl.list.length+' · '+"●".repeat(r.b)+"○".repeat(5-r.b)+'</p><div style="text-align:center"><button class="say" data-say="'+w+'">🔊</button></div><div class="fc" data-flip="1">'+(fl.flip?'<small>'+ALL[w]+'</small>':cap(w))+'</div>'+(fl.flip?'<div class="two"><button class="btn gh" data-f="0">Again<br><small>'+dl(nxt(w,0))+'</small></button><button class="btn" data-f="1">Good<br><small>'+dl(nxt(w,1))+'</small></button><button class="btn" data-f="2">Easy<br><small>'+dl(nxt(w,2))+'</small></button></div>':'<p class="hint c">Tap the card to flip</p>');
+}
+function chal(){
+  var b=bk("Today’s Challenge");
+  if(ch.i>=ch.q.length)return b+'<div class="pn"><div class="big">'+ch.sc+'/'+ch.q.length+'</div><p class="pd">'+(ch.sc>=4?"¡Excelente!":"Nice try. Practice makes it stick.")+'</p><a class="btn" href="#practice">Done</a></div>';
+  var q=ch.q[ch.i],h=b+'<div class="pn"><div class="cat">'+(ch.i+1)+' / '+ch.q.length+'</div><div class="big">'+q.w+'</div><p class="pd">What does it mean?</p><div class="col">';
+  q.o.forEach((o,i)=>{var c="";if(ch.pick!==null){if(o===ALL[q.w])c=" ok";else if(i===ch.pick)c=" x"}h+='<button class="mb'+c+'" data-o="'+i+'">'+o+'</button>'});
+  return h+'</div></div>';
+}
+function story(id){
+  var s=byId(id);if(!s)return today();
+  var h='<div class="rd"><div class="rh" style="background:'+s.c+'"><button class="x" data-back="1">←</button><div class="bm" data-bm="'+s.id+'">'+bmI(has(D.stories,s.id))+'</div><div style="font-size:64px">'+s.e+'</div><div class="cat">'+s.cat+'</div><h1>'+s.t+'</h1></div>';
+  if(s.au)h+='<p class="by">'+s.au+'</p>';
+  secs(s).forEach(x=>{if(x.h)h+='<h2>'+x.h+'</h2>';x.p.forEach(p=>h+='<p>'+mark(s,p)+'</p>')});
+  if(s.ph)h+='<div class="ph" data-ph="'+s.id+'"><div class="cat">Frase útil · tap to add</div><b>'+s.ph.f+'</b><span>'+s.ph.m+'</span><i>'+s.ph.ex+'</i><em>'+(has(D.words,s.ph.f)?"✓ In your flashcards":"")+'</em></div>';
+  var ss=[].concat(s.src||[]);
+  if(ss.length)h+='<p class="src">Fuentes: '+ss.map(q=>/^https:\/\//.test(q.u||"")?'<a href="'+q.u+'" target="_blank" rel="noopener">'+q.n+'</a>':q.n).join(" · ")+'</p>';
+  return h+'<p class="hint" style="font:15px system-ui">Tap any highlighted word to see its meaning. It’s added to your flashcards automatically.</p><div id="gl"></div><button class="btn" data-fin="'+s.id+'">'+(has(D.read,s.id)?"Leída ✓":"Terminé")+'</button></div>';
+}
+function render(){
+  var h=location.hash.slice(1)||"today",v=h.split("/")[0];
+  document.body.className=/^(practice|flash|chal|recap)$/.test(v)?"dk":"";
+  var f={today:today,explore:explore,library:library,practice:practice,flash:flash,chal:chal,recap:recap};
+  app.innerHTML=v==="story"?story(h.split("/")[1]):(f[v]||today)();
+  var tb={story:"explore",flash:"practice",chal:"practice",recap:"practice"}[v]||v;
+  document.querySelectorAll("a.tab").forEach(a=>a.classList.toggle("on",a.dataset.t===tb));
+}
+function nav(){
+  var v=(location.hash.slice(1)||"today").split("/")[0];
+  if(v==="flash")fl={i:0,got:0,flip:false,rq:{},list:dueL()};
+  if(v==="chal"){
+    var ws=[];shuf(D.words.filter(w=>ALL[w])).concat(shuf(Object.keys(ALL))).forEach(w=>{if(ws.length<5&&!has(ws,w))ws.push(w)});
+    ch={i:0,sc:0,pick:null,q:ws.map(w=>{var o=[ALL[w]];shuf(Object.keys(ALL)).forEach(x=>{if(o.length<3&&ALL[x]!==ALL[w])o.push(ALL[x])});return{w:w,o:shuf(o)}})};
+  }
+  render();scrollTo(0,0);
+}
+app.addEventListener("click",function(e){
+  var t=e.target,b;
+  if(t.closest("[data-gen]")){gen(true);return}
+  if(b=t.closest("[data-bm]")){e.preventDefault();tog(D.stories,b.dataset.bm);render();return}
+  if(b=t.closest("[data-a]")){D.spark[tk()]=1;save();bb=null;render();return}
+  if(b=t.closest("[data-bb]")){
+    var i=+b.dataset.bb;if(has(bb.done,bb.ws[i].gi)||bb.bad)return;
+    var p=bb.sel.indexOf(i);if(p>-1)bb.sel.splice(p,1);else if(bb.sel.length<3)bb.sel.push(i);
+    if(bb.sel.length===3){var gs=bb.sel.map(j=>bb.ws[j].gi);if(gs[0]>-1&&gs[0]===gs[1]&&gs[1]===gs[2]){bb.done.push(gs[0]);bb.sel=[]}else{bb.bad=true;setTimeout(()=>{bb.bad=false;bb.sel=[];render()},600)}}
+    render();return;
+  }
+  if(b=t.closest("[data-k]")){guess(b.dataset.k);return}
+  if(b=t.closest("[data-nx]")){if(b.dataset.nx==="1"){D.spark[tk()]=2;hg=null}else{D.spark[tk()]=3;act()}save();render();return}
+  if(b=t.closest("[data-say]")){say(b.dataset.say);return}
+  if(b=t.closest("[data-l]")){mg.sel=b.dataset.l;render();return}
+  if(b=t.closest("[data-r]")){
+    var w=b.dataset.r;if(!mg.sel)return;
+    if(mg.sel===w){mg.done.push(w);mg.sel=null;if(mg.done.length===mw().length){D.spark[tk()]=2;act()}}
+    else{mg.bad=w;mg.sel=null;setTimeout(()=>{mg.bad=null;render()},500)}
+    render();return;
+  }
+  if(b=t.closest("[data-lib]")){lib=b.dataset.lib;render();return}
+  if(b=t.closest("[data-cat]")){cat=b.dataset.cat;render();return}
+  if(b=t.closest("[data-ph]")){var st=byId(b.dataset.ph);if(st&&st.ph&&!has(D.words,st.ph.f)){addW(st.ph.f,st.ph.m+" — e.g. "+st.ph.ex);b.querySelector("em").textContent="✓ Added to flashcards"}return}
+  if(b=t.closest("[data-w]")){
+    var k=b.dataset.w,nw=!has(D.words,k);
+    if(nw)addW(k,ALL[k])
+    document.getElementById("gl").innerHTML='<div class="gloss"><div><b>'+k+'</b><br>'+ALL[k]+'</div><span class="ad">'+(nw?"Added to flashcards ✓":"In your flashcards ✓")+'</span><button class="say" data-say="'+k+'">🔊</button></div>';say(k);
+    b.classList.add("sv");return;
+  }
+  if(b=t.closest("[data-m]")){open[b.dataset.m]=!open[b.dataset.m];render();return}
+  if(b=t.closest("[data-rm]")){tog(D.words,b.dataset.rm);render();return}
+  if(b=t.closest("[data-fin]")){if(!has(D.read,b.dataset.fin)){D.read.push(b.dataset.fin);D.rd[b.dataset.fin]=dayN()}act();save();location.hash="today";return}
+  if(t.closest("[data-back]")){history.length>1?history.back():location.hash="today";return}
+  if(t.closest("[data-flip]")){fl.flip=!fl.flip;render();return}
+  if(b=t.closest("[data-f]")){grade(+b.dataset.f);return}
+  if(t.closest("[data-pa]")){fl={i:0,got:0,flip:false,rq:{},list:shuf(D.words.filter(w=>ALL[w]))};render();return}
+  if(b=t.closest("[data-o]")){
+    if(ch.pick!==null)return;
+    ch.pick=+b.dataset.o;var q=ch.q[ch.i];if(q.o[ch.pick]===ALL[q.w])ch.sc++;render();
+    setTimeout(()=>{ch.i++;ch.pick=null;if(ch.i>=ch.q.length)act();render()},900);
+  }
+});
+setInterval(()=>{var e=document.getElementById("cd");if(e)e.innerHTML=cdH()},1000);
+addEventListener("hashchange",nav);
+nav();gen();
+</script>
+</body>
+</html>
