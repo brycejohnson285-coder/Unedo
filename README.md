@@ -41,7 +41,7 @@ Sobremesa is a Spanish-learning app that serves the web interface and writes a s
 ## AI providers and models
 
 - **Gemini:** tries `gemini-3.8-flash`, then `gemini-3.5-flash-lite` by default. Set `GEMINI_MODEL` to put an account-enabled model first. Temporary 5xx errors receive short retries; 404 models are skipped for the life of the process.
-- **Groq:** tries `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, then `qwen/qwen3.8-27b` by default. Set `GROQ_MODEL` to put a model first. The old Llama model IDs have been removed from the defaults because they were decommissioned for developer/free-tier use.
+- **Groq:** tries `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, then `qwen/qwen3.8-27b` by default. Set `GROQ_MODEL` to put a model first. The old Llama model IDs have been removed from the defaults because they were decommissioned for developer/free-tier use. The story prompt now includes a valid JSON example (important for Groq JSON mode), and malformed/truncated responses are recorded clearly before trying another model.
 - If both keys are configured, the seven daily stories are distributed between the providers by default. If one provider fails, the other is tried as a fallback. Set `SPLIT=0` to try Gemini first for every story and Groq second.
 - Groq requests are spaced by 25 seconds by default to reduce rate-limit errors. Change `GROQ_GAP_MS` if your account's current limits allow a different interval.
 
@@ -81,10 +81,11 @@ Stories are written in the background, with an 8-second gap between slots by def
 
 Open `/api/status` on your running site (for example, `https://your-site.example.com/api/status`). It reports active providers, configured model names, provider cooldowns, and recent errors. It never returns API keys.
 
-- **Gemini 503 / UNAVAILABLE:** this usually means temporary service capacity or availability trouble, not necessarily a bad API key. The server now retries transient 5xx errors briefly and then tries the next configured model/provider.
+- **Gemini 503 / UNAVAILABLE:** this usually means temporary service capacity or availability trouble, not necessarily a bad API key. The server retries transient 5xx errors briefly and then tries the next configured model/provider. A provider outage cannot be fixed by changing the prompt.
 - **Gemini 429:** a rate or quota limit was reached. The server moves to another configured model/provider and applies a cooldown.
 - **Groq 404 / model not found:** check that the model is currently listed for your account. The default model IDs in this project have been updated to currently documented models.
 - **No API key set:** set at least one of `GEMINI_API_KEY` or `GROQ_API_KEY` in the environment of the machine/host running `server.js`, then restart/redeploy.
+- **Groq JSON errors / `Unexpected end of JSON input`:** the story prompt must request a syntactically valid JSON object. This project now supplies a valid example, detects empty/incomplete output, and continues to another model when parsing fails. If the provider still returns truncated output, inspect the exact error in `recentErrors`.
 - **Missing stories:** open `/api/status` and inspect `recentErrors`. The app's Retry button asks the server to generate missing slots again.
 
 ## Browser and privacy notes

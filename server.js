@@ -117,7 +117,9 @@ function grammarFor(date, i, lvl) {
 }
 
 function tail(slot, avoid, pick, g) {
-  return `Length: ${slot.len}. Level: ${LEVELS[slot.lvl]}. True, well-known facts only. Do not reuse any of these already-covered titles: ${avoid}. Each section has a short heading (empty string for the first section) and 1-2 paragraphs. Use a natural mix of tenses for the level. GRAMMAR FOCUS: build the story so that it uses "${g.f}" (${g.m}) naturally at least twice, with different verbs, and copy one such phrase exactly as written into the glossary "w". Do not use acabar de + infinitive unless it is the grammar focus, and avoid repeating the same filler constructions. Return ONLY one JSON object, no markdown: {"cat": a one or two word Spanish category, "t": Spanish headline, "e": one emoji, "secs": [{"h": heading or empty string, "p": [paragraph strings]}], "ph": {"ex": a short Spanish example sentence that uses the grammar focus}, "w": {14 to 18 useful words or short phrases, each copied EXACTLY as written in the text, lowercase, with a short English meaning}, "hang": {"a": a Spanish word or short phrase closely related to the story (lowercase, letters and spaces only, 4 to 16 letters), "c": a one-sentence Spanish clue for it, "m": its English meaning}, "bub": {"g": [three groups of exactly 3 single Spanish words each, every group sharing one subject related to the story], "n": [three short Spanish group names], "o": one more single word related to the theme that fits none of the groups}}.`.replace('{"cat"', '{' + (pick ? '"pick": the number of the headline you chose, ' : '') + '"cat"');
+  const schema = `{"cat":"categoría en español","t":"titular en español","e":"un emoji","secs":[{"h":"encabezado o cadena vacía","p":["párrafo en español"]}],"ph":{"ex":"ejemplo breve que usa el punto gramatical"},"w":{"palabra en el texto":"English meaning"},"hang":{"a":"palabra relacionada","c":"pista en español en una oración","m":"English meaning"},"bub":{"g":[["palabra1","palabra2","palabra3"],["palabra4","palabra5","palabra6"],["palabra7","palabra8","palabra9"]],"n":["grupo 1","grupo 2","grupo 3"],"o":"otra palabra"}}`;
+  const pickField = pick ? ` Add the numeric field "pick" with the zero-based index of the selected headline.` : "";
+  return `Length: ${slot.len}. Level: ${LEVELS[slot.lvl]}. True, well-known facts only. Do not reuse any of these already-covered titles: ${avoid}. Each section has a short heading (empty string for the first section) and 1-2 paragraphs. Use a natural mix of tenses for the level. GRAMMAR FOCUS: build the story so that it uses "${g.f}" (${g.m}) naturally at least twice, with different verbs, and copy one such phrase exactly as written into the glossary "w". Do not use acabar de + infinitive unless it is the grammar focus, and avoid repeating the same filler constructions. Return ONLY one valid JSON object, with double-quoted keys and string values, no markdown or surrounding commentary. Follow this valid JSON shape and replace every example value with real content: ${schema}. In "w", include 14 to 18 useful words or short phrases copied exactly from the story, lowercase, with short English meanings. In "bub.g", include three groups of exactly three single Spanish words, each group sharing a subject related to the story. In "hang.a", use 4 to 16 lowercase letters/spaces. ${pickField}`;
 }
 
 function buildPrompt(date, slot, country, avoid, g) {
@@ -137,8 +139,17 @@ function buildFeedPrompt(date, slot, avoid, items, g) {
 }
 
 function parseJsonObject(text) {
-  const a = text.indexOf("{"), b = text.lastIndexOf("}");
-  return JSON.parse(text.slice(a, b + 1));
+  const raw = String(text || "").trim();
+  if (!raw) throw new Error("AI returned an empty response instead of JSON");
+  const a = raw.indexOf("{"), b = raw.lastIndexOf("}");
+  if (a < 0 || b < a) throw new Error(`AI response did not contain a complete JSON object (received ${raw.length} characters)`);
+  try {
+    const parsed = JSON.parse(raw.slice(a, b + 1));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("top-level JSON value was not an object");
+    return parsed;
+  } catch (e) {
+    throw new Error(`AI returned invalid or incomplete JSON: ${String(e.message || e).slice(0, 180)}`);
+  }
 }
 
 const clean = (t) => String(t || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
@@ -213,7 +224,7 @@ async function askGroq(prompt) {
   for (const model of GROQ_MODELS) {
     if (deadModels.has("groq:" + model)) continue;
     for (const json of [true, false]) {
-      const body = { model, messages: [{ role: "user", content: prompt }], temperature: 0.7, max_tokens: 3000 };
+      const body = { model, messages: [{ role: "user", content: prompt }], temperature: 0.5, max_tokens: 4500 };
       if (json) body.response_format = { type: "json_object" };
       const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
@@ -223,8 +234,18 @@ async function askGroq(prompt) {
       });
       if (r.ok) {
         const j = await r.json();
-        const output = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-        return { obj: parseJsonObject(output), sources: [] };
+        const choice = j.choices && j.choices[0];
+        const output = choice && choice.message && choice.message.content || "";
+        if (choice && choice.finish_reason === "length") {
+          errs.push(`Groq ${model}: response hit the output-token limit and was truncated`);
+          break;
+        }
+        try {
+          return { obj: parseJsonObject(output), sources: [] };
+        } catch (e) {
+          errs.push(`Groq ${model}: ${e.message}`);
+          break; // try the next model instead of failing the whole provider immediately
+        }
       }
       const msg = (await r.text()).replace(/\s+/g, " ").slice(0, 180);
       errs.push(`Groq ${model} ${r.status}: ${msg}`);
